@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bruktbiler og nye biler til salgs | FINN</title>
+    <link rel="stylesheet" href="finn-car-search.css" />
+    <script src="https://cdn.amplitude.com/script/e3ba67e2674d5fabbdcbd8f2cddcbf2a.js"></script>
+    <script src="https://cdn.amplitude.com/script/e3ba67e2674d5fabbdcbd8f2cddcbf2a.experiment.js"></script>
+    <script src="https://unpkg.com/@amplitude/experiment-js-client@1.15.5/dist/experiment.umd.js"></script>
+    <script>
+      var API_KEY = "e3ba67e2674d5fabbdcbd8f2cddcbf2a";
+      var EXPERIMENT_DEPLOYMENT_KEY = "client-FZXDY7CjmseQr3M4Wjrciuxsz957faW2";
+      var EXPERIMENT_KEY = "template-agent";
+
+      window.amplitude.init(API_KEY, {
+        fetchRemoteConfig: true,
+        autocapture: true
+      });
+      window.amplitude.track("Car Search Page Viewed", {
+        page: "FINN Car Search Replica",
+        registration_class: 1
+      });
+
+      (function() {
+        if (typeof Experiment === "undefined") return;
+        var experiment = Experiment.initializeWithAmplitudeAnalytics(EXPERIMENT_DEPLOYMENT_KEY);
+        experiment.fetch().then(function() {
+          var variant = experiment.variant(EXPERIMENT_KEY);
+          console.log("Experiment variant:", variant);
+          var carInfos = document.querySelectorAll("#resultat .car-list .car-card .car-info");
+          carInfos.forEach(function(el) {
+            el.classList.remove("treatment", "treatment-blue", "treatment-red");
+          });
+          if (variant && variant.key && variant.key !== "control" && variant.payload && variant.payload.color) {
+            var color = String(variant.payload.color).toLowerCase();
+            var treatmentClass = (color === "red") ? "treatment-red" : "treatment-blue";
+            carInfos.forEach(function(el) {
+              el.classList.add("treatment", treatmentClass);
+            });
+          }
+        }).catch(function() {
+          document.querySelectorAll("#resultat .car-list .car-card .car-info").forEach(function(el) {
+            el.classList.remove("treatment", "treatment-blue", "treatment-red");
+          });
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="finn-header">
+      <div class="header-inner">
+        <a href="#" class="logo">FINN.no</a>
+        <nav class="main-nav">
+          <a href="#">Mulighetenes marked</a>
+          <a href="#">For bedrifter</a>
+          <a href="#">Varslinger</a>
+          <a href="#">Ny annonse</a>
+          <a href="#" class="nav-login">Logg inn</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="breadcrumb-wrap">
+      <div class="layout-container">
+        <nav class="breadcrumb">
+          <a href="#">FINN</a>
+          <span class="sep">/</span>
+          <a href="#">Bil og campingvogn</a>
+          <span class="sep">/</span>
+          <span class="current">Biler</span>
+        </nav>
+      </div>
+    </div>
+
+    <main class="layout-container layout-main">
+      <aside class="filters-sidebar">
+        <div class="filters-header">
+          <h2 class="filters-title">Filtre</h2>
+        </div>
+
+        <section class="filter-section">
+          <h3 class="filter-label">Søk i Bil</h3>
+          <div class="search-wrap">
+            <span class="icon-search" aria-hidden="true"></span>
+            <input type="search" placeholder="Søk" class="filter-search" />
+          </div>
+          <p class="filter-hint">Ingen resultater</p>
+          <a href="#resultat" class="filter-link">Gå til resultat</a>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Merke og Modell</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Audi (3 841)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> BMW (5 438)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Citroen (827)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Ford (3 003)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Hyundai (1 577)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Kia (1 556)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Mazda (1 268)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Mercedes-Benz (4 098)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Mitsubishi (1 243)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Nissan (1 647)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Opel (1 044)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Peugeot (1 916)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Porsche (1 062)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Renault (689)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Skoda (2 487)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Suzuki (832)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Tesla (1 833)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Toyota (5 385)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Volkswagen (6 513)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Volvo (5 329)</label></li>
+            </ul>
+            <button type="button" class="filter-show-all">Vis alle</button>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Drivstoff</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Bensin (10 216)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Diesel (16 211)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> El (19 493)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Etanol (FFV, E85) (2)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Gass (CNG) (3)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Gass+bensin (3)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Hybrid bensin (6 028)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Hybrid diesel (302)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Hydrogen (38)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Plug-in Bensin (5 866)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Plug-in Diesel (261)</label></li>
+            </ul>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Karosseri</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Flerbruksbil (2 152)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Kombi 5-dørs (11 658)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Sedan (3 762)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Stasjonsvogn (9 379)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> SUV/Offroad (25 078)</label></li>
+            </ul>
+            <button type="button" class="filter-show-all">Vis alle</button>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Salgsform</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Bruktbil til salgs (57 199)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Nybil til salgs (222)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Leasing (514)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Auksjon (496)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Bud ønskes (5)</label></li>
+            </ul>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section">
+          <h3 class="filter-label">Pris</h3>
+          <a href="#resultat" class="filter-link">Gå til resultat</a>
+        </section>
+
+        <section class="filter-section">
+          <h3 class="filter-label">Årsmodell</h3>
+          <a href="#resultat" class="filter-link">Gå til resultat</a>
+        </section>
+
+        <section class="filter-section">
+          <h3 class="filter-label">Kilometerstand</h3>
+          <a href="#resultat" class="filter-link">Gå til resultat</a>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Område</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Agder (3 565)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Akershus (9 314)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Buskerud (5 102)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Finnmark (345)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Innlandet (4 667)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Møre og Romsdal (2 386)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Nordland (1 515)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Oslo (3 319)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Rogaland (6 201)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Telemark (2 773)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Troms (1 263)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Trøndelag (5 319)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Vestfold (2 472)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Vestland (5 019)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Østfold (5 116)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Utlandet (58)</label></li>
+            </ul>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Annonsør</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Annet bilutsalg (27 254)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Merkeforhandler (21 482)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Privat (9 700)</label></li>
+            </ul>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Girkasse</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Automat (49 721)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Manuell (8 655)</label></li>
+            </ul>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+
+        <section class="filter-section filter-collapsible is-open">
+          <button type="button" class="filter-toggle" aria-expanded="true">
+            <h3 class="filter-label">Avgiftsklasse</h3>
+            <span class="filter-chevron"></span>
+          </button>
+          <div class="filter-content">
+            <p class="filter-value">Personbil</p>
+            <ul class="filter-list">
+              <li><label class="filter-option"><input type="checkbox" /> Personbil (58 436)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Varebil (9 003)</label></li>
+              <li><label class="filter-option"><input type="checkbox" /> Annet (67)</label></li>
+            </ul>
+            <button type="button" class="filter-show-all">Vis alle</button>
+            <a href="#resultat" class="filter-link">Gå til resultat</a>
+          </div>
+        </section>
+      </aside>
+
+      <div class="results-area" id="resultat">
+        <div class="results-header">
+          <h1 class="results-title">Bruktbiler og nye biler til salgs</h1>
+          <p class="results-count">58 436 treff</p>
+          <div class="results-actions">
+            <button type="button" class="btn-save-search">Lagre søk</button>
+          </div>
+        </div>
+
+        <div class="active-filters">
+          <a href="#" class="filter-chip remove-all">Fjern alle filtre</a>
+          <a href="#" class="filter-chip">Vis filter</a>
+          <span class="filter-chip active">Personbil</span>
+        </div>
+
+        <div class="sort-bar">
+          <div class="sort-options">
+            <button type="button" class="sort-btn">Kart</button>
+            <span class="sort-sep">|</span>
+            <div class="sort-dropdown-wrap">
+              <button type="button" class="sort-dropdown" aria-haspopup="listbox">
+                Km høy-lav
+                <span class="sort-chevron"></span>
+              </button>
+            </div>
+            <ul class="sort-menu" role="listbox" hidden>
+              <li role="option">Km høy-lav</li>
+              <li role="option">Km lav-høy</li>
+              <li role="option">Mest relevant</li>
+              <li role="option">Modell</li>
+              <li role="option">Nærmest</li>
+              <li role="option">Pris høy-lav</li>
+              <li role="option">Pris lav-høy</li>
+              <li role="option">Publisert</li>
+              <li role="option">År eldst-nyest</li>
+              <li role="option">År nyest-eldst</li>
+            </ul>
+          </div>
+          <a href="#" class="filters-shortcut">Gå til filtre</a>
+        </div>
+
+        <p class="results-summary">58436 resultater</p>
+
+        <div class="sponsored-label">Betalt plassering</div>
+
+        <ul class="car-list">
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car1.png" alt="Hvit Toyota iQ" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">MG MG4</h2>
+                <p class="car-subtitle">Luxury</p>
+                <p class="car-specs">2024 ∙ 18 500 km ∙ El ∙ 450 km rekkevidde</p>
+                <p class="car-price">235 000 kr</p>
+                <p class="car-location">Lillehammer</p>
+                <p class="car-seller">Privat ∙ Service</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car2.png" alt="Toyota Yaris Cross Certified Plus" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">BMW X3</h2>
+                <p class="car-subtitle">xDrive20d 163hk Automat</p>
+                <p class="car-specs">2012 ∙ 229 000 km ∙ Diesel ∙ Automat</p>
+                <p class="car-price">116 942 kr</p>
+                <p class="car-location">Levanger</p>
+                <p class="car-seller">Privat</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car3.png" alt="Mørkerød Mitsubishi varebil" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">Mazda 6</h2>
+                <p class="car-subtitle"></p>
+                <p class="car-specs">2004 ∙ 112 000 km ∙ Bensin ∙ Manuell</p>
+                <p class="car-price">11 942 kr</p>
+                <p class="car-location">Vear</p>
+                <p class="car-seller">Smidig bilhandel – Privat</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car1.png" alt="Hvit Toyota iQ" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">Citroen C4 Aircross</h2>
+                <p class="car-subtitle">HDi 115 Nordic Edition 4WD</p>
+                <p class="car-specs">2016 ∙ 265 800 km ∙ Diesel ∙ Manuell</p>
+                <p class="car-price">95 000 kr</p>
+                <p class="car-location">Oslo</p>
+                <p class="car-seller">Privat</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car2.png" alt="Toyota Yaris Cross Certified Plus" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">BMW i4</h2>
+                <p class="car-subtitle">M50 H-Feste Laserlys Keyless AdaptivCruise 360-kam BSI</p>
+                <p class="car-specs">2023 ∙ 39 500 km ∙ El ∙ 459 km rekkevidde</p>
+                <p class="car-price">479 000 kr</p>
+                <p class="car-location">Blomsterdalen ∙ Bergen Bilcenter AS</p>
+                <p class="car-seller">Forhandler ∙ 60 mnd garanti</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car3.png" alt="Mørkerød Mitsubishi varebil" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">Renault Zoe</h2>
+                <p class="car-subtitle">Z.E 40 R110 / OUTLET / R. Kamera / Navi / Cruise</p>
+                <p class="car-specs">2018 ∙ 104 000 km ∙ El ∙ Automat</p>
+                <p class="car-price">58 900 kr</p>
+                <p class="car-location">Skien ∙ AUTOBUDGET AS</p>
+                <p class="car-seller">Forhandler</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car1.png" alt="Hvit Toyota iQ" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">Volvo XC40</h2>
+                <p class="car-subtitle">P8 Pro Recharge/408HK AWD/Pano/El.seter/Acc/360/Krok</p>
+                <p class="car-specs">2022 ∙ 66 100 km ∙ El ∙ 417 km rekkevidde</p>
+                <p class="car-price">358 000 kr</p>
+                <p class="car-location">Sandvika ∙ DRIVALIA LEASE NORGE AS</p>
+                <p class="car-seller">Forhandler ∙ 5 mnd garanti ∙ Service</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car2.png" alt="Toyota Yaris Cross Certified Plus" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">Toyota Yaris Cross</h2>
+                <p class="car-subtitle">Active Tech, AWD, ACC, R.Kamera.</p>
+                <p class="car-specs">2024 ∙ 48 305 km ∙ Hybrid bensin ∙ Automat</p>
+                <p class="car-price">429 900 kr</p>
+                <p class="car-location">Bodø ∙ Nordvik AS - Bodø</p>
+                <p class="car-seller">Merkeforhandler ∙ 38 mnd garanti ∙ Bytterett ∙ Service ∙ Tilstandsrapport</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+
+          <li class="car-card">
+            <a href="#" class="car-card-link">
+              <div class="car-image">
+                <img src="assets/car3.png" alt="Mørkerød Mitsubishi varebil" />
+              </div>
+              <div class="car-info">
+                <h2 class="car-title">Ford Mustang Mach-E</h2>
+                <p class="car-subtitle">/AWD/ACC/360Kamera/Teknologi/</p>
+                <p class="car-specs">2021 ∙ 79 500 km ∙ El ∙ 400 km rekkevidde</p>
+                <p class="car-price">289 000 kr</p>
+                <p class="car-location">Kristiansand S ∙ Kverneland Bil AS</p>
+                <p class="car-seller">Merkeforhandler</p>
+              </div>
+            </a>
+            <button type="button" class="car-favorite" aria-label="Legg til som favoritt">♥</button>
+          </li>
+        </ul>
+
+        <div class="save-search-cta">
+          <p class="save-search-title">Ønsker du å bli varslet når det kommer nye treff i dette søket?</p>
+          <button type="button" class="btn-save-search">Opprett lagret søk</button>
+        </div>
+
+        <section class="results-description">
+          <h2 class="results-title">Bruktbiler og nye biler til salgs</h2>
+          <p>Drømmer du om å sette deg bak rattet i en ny eller bruktbil? Du kan akkurat nå finne 58 418 fine biler til salgs på FINN. Uansett om du leter etter en budsjettvennlig bruktbil eller en nyere modell med alle de nyeste funksjonene, finner du alt her. Fra økonomiske elbiler og moderne hybridmodeller til de klassiske bensinbilene – du kan finne akkurat den bilen som matcher din stil og dine behov på FINN. Gå på oppdagelsesferd i vårt store utvalg av biler og finn drømmebilen din i dag.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="finn-footer">
+      <div class="layout-container footer-inner">
+        <div class="footer-brand">
+          <strong>FINN.no</strong>
+          <span>Mulighetenes marked</span>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Næringsvirksomhet</h4>
+            <a href="#">Bli bedriftskunde</a>
+            <a href="#">Informasjon og inspirasjon</a>
+            <a href="#">Admin for bedrifter</a>
+          </div>
+          <div>
+            <h4>Om FINN</h4>
+            <a href="#">Karriere</a>
+            <a href="#">FINNspirasjon</a>
+            <a href="#">Om Vend</a>
+          </div>
+          <div>
+            <h4>Personvern</h4>
+            <a href="#">Personvernerklæring</a>
+            <a href="#">Kundeservice</a>
+            <a href="#">Trygg handel på FINN</a>
+          </div>
+        </div>
+        <p class="footer-copy">© 1996–2026 FINN.no AS</p>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll(".filter-toggle").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var expanded = this.getAttribute("aria-expanded") === "true";
+          this.setAttribute("aria-expanded", !expanded);
+          this.parentElement.classList.toggle("is-open", !expanded);
+        });
+      });
+      document.querySelector(".sort-dropdown").addEventListener("click", function() {
+        var menu = document.querySelector(".sort-menu");
+        menu.hidden = !menu.hidden;
+      });
+      document.querySelectorAll(".car-favorite").forEach(function(btn) {
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          this.classList.toggle("is-favorite");
+          if (window.amplitude && window.amplitude.track) {
+            window.amplitude.track("Car Favorite Toggled", { favorited: this.classList.contains("is-favorite") });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
